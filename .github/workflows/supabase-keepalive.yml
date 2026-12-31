@@ -7,7 +7,7 @@ name: Supabase keepalive
 
 on:
   schedule:
-    - cron: "27 0 * * *"   # 매일 한국시간 오전 9시 27분 (UTC 00:27)
+    - cron: "33 0 * * *"   # 매일 한국시간 오전 9시 33분 (UTC 00:33)
   workflow_dispatch:
 
 permissions:
