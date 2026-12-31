@@ -5,10 +5,10 @@
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>(주)경원상사 뉴스 관리</title>
+<title>(주)경원상사 관리자</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{color-scheme:only light;--paper:#f3f4f6;--card:#fff;--ink:#12141b;--soft:#4a4f5e;--line:rgba(18,20,27,.12);--indigo:#2b3a96;--danger:#c0392b;--ok:#1e7a4c;
+:root{color-scheme:only light;--paper:#f3f4f6;--card:#fff;--ink:#12141b;--soft:#4a4f5e;--line:rgba(18,20,27,.12);--indigo:#2b3a96;--navy:#1e3a8a;--sky:#7c93ea;--teal:#0f766e;--slate:#94a3b8;--danger:#c0392b;--ok:#1e7a4c;
   --f:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:15px;line-height:1.6;word-break:keep-all}
@@ -33,6 +33,7 @@ input:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:600;cursor:pointer}
 .btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
 .btn.danger{background:none;color:var(--danger);border-color:var(--danger)}
+.btn.sm{padding:7px 14px;font-size:13px}
 .btn:disabled{opacity:.45;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .msg{margin-top:14px;font-size:14px;min-height:1.4em}
@@ -53,12 +54,116 @@ input:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
 .help ol{padding-left:18px;margin:8px 0}
 .check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--soft)}
 [hidden]{display:none!important}
+
+/* ---------- 관리자 탭 ---------- */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:-4px 0 24px}
+.tab{appearance:none;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--soft);padding:11px 18px;cursor:pointer;margin-bottom:-1px;border-radius:10px 10px 0 0}
+.tab:hover{color:var(--ink);background:rgba(30,58,138,.06)}
+.tab.on{color:var(--navy);border-bottom-color:var(--navy)}
+.tab:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+
+/* ---------- 방문 통계 ---------- */
+.stats{display:grid;gap:16px}
+.stats>*{min-width:0}
+.stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stats-tools{gap:12px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg-btn{appearance:none;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--soft);padding:8px 16px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:baseline;gap:5px}
+.seg-btn small{font-size:11px;font-weight:400;opacity:.8}
+.seg-btn:hover{color:var(--ink)}
+.seg-btn.on{background:var(--navy);color:#fff}
+.seg-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.stats-range{margin:-4px 0 0;font-size:12.5px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;display:flex;flex-direction:column;min-width:0}
+.k-label{font-size:12.5px;font-weight:600;color:var(--soft);display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.k-label em{font-style:normal;font-weight:400;font-size:11px;color:var(--slate)}
+.kpi b{font-size:30px;line-height:1.25;letter-spacing:-.01em;margin-top:4px;color:var(--ink);font-family:var(--mono);font-weight:500}
+.kpi small{font-size:12px;color:var(--soft);min-height:1.5em}
+.mini-bar{display:flex;gap:2px;height:6px;border-radius:99px;overflow:hidden;background:var(--paper);margin-top:8px}
+.mini-bar i{display:block;height:100%}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card-head h2{margin:0}
+.card-head .sub{font-weight:400;font-size:12px;margin-left:4px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--soft);flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px}
+.dot.d1{background:var(--navy)}.dot.d2{background:var(--sky)}
+.chart-box{display:flex;gap:8px}
+.y-axis{display:flex;flex-direction:column;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--soft);padding:2px 0 22px;text-align:right;min-width:32px;line-height:1}
+.chart-scroll{flex:1;min-width:0;overflow-x:auto;padding-bottom:2px}
+.chart{position:relative;height:240px;min-width:100%}
+.grid-lines{position:absolute;inset:0 0 22px 0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.grid-lines i{display:block;border-top:1px dashed rgba(18,20,27,.10)}
+.cols{position:absolute;inset:0;display:flex;align-items:stretch;gap:2px;padding:0 2px}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;position:relative;outline:none}
+.col .plot{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding-top:4px}
+.col .bar{display:block;width:min(13px,42%);border-radius:4px 4px 0 0;min-height:2px;transition:height .3s ease}
+.col .bar.s{background:var(--navy)}
+.col .bar.v{background:var(--sky)}
+.col .bar.z{min-height:0;height:0!important;background:transparent}
+.col .xl{height:22px;line-height:22px;font-family:var(--mono);font-size:10px;color:var(--soft);white-space:nowrap}
+.col .tip{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#12141b;color:#fff;font-family:var(--mono);font-size:11px;line-height:1.5;padding:5px 8px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:3}
+.col:hover .tip,.col:focus-visible .tip{opacity:1}
+.col:first-child .tip{left:0;transform:none}
+.col:last-child .tip{left:auto;right:0;transform:none}
+.col:hover .bar,.col:focus-visible .bar{filter:brightness(1.12)}
+.chart-empty{position:absolute;inset:0 0 22px 0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-size:13.5px;line-height:1.7;pointer-events:none}
+#sections .srow{display:grid;grid-template-columns:22px minmax(96px,140px) 1fr auto;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line)}
+#sections .srow.head{border-top:0;padding-top:0;font-size:11.5px;color:var(--soft);font-weight:600}
+#sections .rank{font-family:var(--mono);font-size:12px;color:var(--soft);text-align:center}
+#sections .srow:nth-child(2) .rank,#sections .srow:nth-child(3) .rank,#sections .srow:nth-child(4) .rank{color:var(--navy);font-weight:700}
+#sections .sname{font-weight:600;font-size:14px;display:flex;flex-direction:column;line-height:1.3;min-width:0}
+#sections .sname small{font-weight:400;font-size:10.5px;color:var(--soft);font-family:var(--mono)}
+#sections .sbar{height:8px;border-radius:99px;background:var(--paper);overflow:hidden}
+#sections .sbar i{display:block;height:100%;background:var(--navy);border-radius:99px}
+#sections .snum{font-size:11.5px;color:var(--soft);text-align:right;white-space:nowrap;font-family:var(--mono)}
+#sections .snum b{color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start}
+.stack{display:grid;gap:16px}
+.crow{display:grid;grid-template-columns:20px 22px minmax(96px,1.3fr) minmax(48px,1fr) 88px;gap:8px;align-items:center;padding:8px 2px;border-top:1px solid var(--line)}
+.crow.head{border-top:0;font-size:11.5px;color:var(--soft);font-weight:600;padding-top:0}
+.crow .rank{font-family:var(--mono);font-size:12px;color:var(--soft);text-align:center}
+.crow .flag{font-size:15px;line-height:1;text-align:center}
+.crow .cname{font-weight:600;font-size:13.5px;display:flex;align-items:baseline;gap:5px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cname i{font-style:normal;font-weight:400;font-size:10.5px;color:var(--soft);font-family:var(--mono)}
+.crow .cbar{height:7px;border-radius:99px;background:var(--paper);overflow:hidden}
+.crow .cbar i{display:block;height:100%;background:var(--navy);border-radius:99px;min-width:2px}
+.crow .cnum{text-align:right;font-family:var(--mono);line-height:1.25}
+.crow .cnum b{font-size:13px;font-weight:600}
+.crow .cnum small{display:block;font-size:10px;color:var(--soft)}
+.split{height:14px;border-radius:99px;background:var(--paper);display:flex;gap:2px;overflow:hidden;margin:6px 0 14px}
+.split i{display:block;height:100%;min-width:3px}
+.split .ko{background:var(--navy)}.split .en{background:var(--teal)}.split .other{background:var(--slate)}
+.split-legend{display:grid;gap:8px;font-size:13px}
+.sl{display:flex;align-items:center;gap:8px}
+.sl .sq{width:10px;height:10px;border-radius:3px;flex:none}
+.sl .sq.ko{background:var(--navy)}.sl .sq.en{background:var(--teal)}.sl .sq.other{background:var(--slate)}
+.sl .t{flex:1;min-width:0}
+.sl b{font-family:var(--mono);font-weight:500}
+.sl small{color:var(--soft);font-size:11.5px}
+.pages{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pages li{display:grid;grid-template-columns:minmax(0,1fr) 70px 48px;gap:8px;align-items:center;font-size:13px}
+.pages .pname{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.pages .pname small{font-family:var(--mono);color:var(--soft);font-size:10.5px}
+.pages .pbar{height:6px;border-radius:99px;background:var(--paper);overflow:hidden}
+.pages .pbar i{display:block;height:100%;background:var(--sky);border-radius:99px}
+.pages b{text-align:right;font-family:var(--mono);font-weight:500}
+.empty-line{margin:6px 0 2px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .kpi b{font-size:25px}.kpi{padding:14px}
+  .crow{grid-template-columns:18px 20px minmax(84px,1fr) minmax(36px,.7fr) 78px;gap:6px}
+  #sections .srow{grid-template-columns:18px minmax(82px,110px) 1fr auto;gap:8px}
+  .tab{padding:10px 12px}
+  .card{padding:18px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="t"><a href="../" title="(주)경원상사 홈페이지로 이동" aria-label="(주)경원상사 홈페이지로 이동"><img src="../images/logo.png?v=20261124" alt="KYUNG WON" width="519" height="240"></a><h1>뉴스 관리</h1></div>
+    <div class="t"><a href="../" title="(주)경원상사 홈페이지로 이동" aria-label="(주)경원상사 홈페이지로 이동"><img src="../images/logo.png?v=20261124" alt="KYUNG WON" width="519" height="240"></a><h1 id="pageTitle">PRESS 관리</h1></div>
     <div class="row"><span class="muted" id="ipinfo"></span><a class="btn ghost" href="../">홈페이지</a><button class="btn ghost" id="logout" hidden>로그아웃</button></div>
   </header>
 
@@ -88,33 +193,104 @@ input:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
 
   <!-- 3. 관리 -->
   <section id="v-admin" hidden>
-    <div class="grid">
-      <div class="card">
-        <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>뉴스 목록 <span class="muted" id="count"></span></h2><button class="btn" id="new">+ 새 뉴스</button></div>
-        <ul class="list" id="list"></ul>
+    <nav class="tabs" role="tablist" aria-label="관리자 메뉴">
+      <button class="tab on" id="tab-news" role="tab" aria-selected="true" aria-controls="p-news" type="button">PRESS 관리</button>
+      <button class="tab" id="tab-stats" role="tab" aria-selected="false" aria-controls="p-stats" type="button">방문 통계</button>
+    </nav>
+
+    <!-- 3-A. PRESS 뉴스 관리 (기존과 동일) -->
+    <div id="p-news" role="tabpanel" aria-labelledby="tab-news">
+      <div class="grid">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>뉴스 목록 <span class="muted" id="count"></span></h2><button class="btn" id="new">+ 새 뉴스</button></div>
+          <ul class="list" id="list"></ul>
+        </div>
+        <div class="card">
+          <h2 id="ftitle">새 뉴스 작성</h2>
+          <form id="f-news">
+            <label for="f-date">날짜</label><input type="date" id="f-date" required>
+            <label for="f-title">제목</label><input type="text" id="f-title" maxlength="200" required>
+            <label for="f-image">대표이미지 <span class="muted">(JPG·PNG·WEBP, 자동으로 줄여서 저장)</span></label>
+            <input type="file" id="f-image" accept="image/*">
+            <div class="preview" id="preview">이미지 없음</div>
+            <div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="rmimg" hidden>이미지 빼기</button></div>
+            <label for="f-body">내용</label><textarea id="f-body" required></textarea>
+            <details id="endet" style="margin-top:16px"><summary class="muted" style="cursor:pointer">영문 페이지용 (선택) · 비워 두면 영문 페이지에도 한글로 나옵니다</summary>
+              <label for="f-title-en">영문 제목</label><input type="text" id="f-title-en" maxlength="200">
+              <label for="f-body-en">영문 내용</label><textarea id="f-body-en" style="min-height:140px"></textarea>
+            </details>
+            <label for="f-link">원문 기사 링크 <span class="muted">(선택)</span></label><input type="url" id="f-link" placeholder="https://">
+            <div class="row" style="margin-top:20px;justify-content:space-between">
+              <button class="btn" type="submit" id="save">저장</button>
+              <button class="btn danger" type="button" id="del" hidden>삭제</button>
+            </div>
+            <p class="msg" id="msg"></p>
+            <p class="help">저장하면 홈페이지에 바로 반영됩니다.</p>
+          </form>
+        </div>
       </div>
-      <div class="card">
-        <h2 id="ftitle">새 뉴스 작성</h2>
-        <form id="f-news">
-          <label for="f-date">날짜</label><input type="date" id="f-date" required>
-          <label for="f-title">제목</label><input type="text" id="f-title" maxlength="200" required>
-          <label for="f-image">대표이미지 <span class="muted">(JPG·PNG·WEBP, 자동으로 줄여서 저장)</span></label>
-          <input type="file" id="f-image" accept="image/*">
-          <div class="preview" id="preview">이미지 없음</div>
-          <div class="row" style="margin-top:8px"><button type="button" class="btn ghost" id="rmimg" hidden>이미지 빼기</button></div>
-          <label for="f-body">내용</label><textarea id="f-body" required></textarea>
-          <details id="endet" style="margin-top:16px"><summary class="muted" style="cursor:pointer">영문 페이지용 (선택) · 비워 두면 영문 페이지에도 한글로 나옵니다</summary>
-            <label for="f-title-en">영문 제목</label><input type="text" id="f-title-en" maxlength="200">
-            <label for="f-body-en">영문 내용</label><textarea id="f-body-en" style="min-height:140px"></textarea>
-          </details>
-          <label for="f-link">원문 기사 링크 <span class="muted">(선택)</span></label><input type="url" id="f-link" placeholder="https://">
-          <div class="row" style="margin-top:20px;justify-content:space-between">
-            <button class="btn" type="submit" id="save">저장</button>
-            <button class="btn danger" type="button" id="del" hidden>삭제</button>
+    </div>
+
+    <!-- 3-B. 방문 통계 -->
+    <div id="p-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+      <div class="stats">
+        <div class="stats-head">
+          <div class="seg" role="group" aria-label="조회 기간">
+            <button type="button" class="seg-btn on" data-days="7">7일<small>1주일</small></button>
+            <button type="button" class="seg-btn" data-days="30">30일<small>1개월</small></button>
+            <button type="button" class="seg-btn" data-days="90">90일<small>3개월</small></button>
           </div>
-          <p class="msg" id="msg"></p>
-          <p class="help">저장하면 홈페이지에 바로 반영됩니다.</p>
-        </form>
+          <div class="row stats-tools">
+            <span class="muted mono" id="stats-updated"></span>
+            <button type="button" class="btn ghost sm" id="stats-reload">↻ 새로고침</button>
+          </div>
+        </div>
+        <p class="muted stats-range" id="stats-range"></p>
+        <p class="msg" id="stats-msg" style="margin-top:-6px"></p>
+
+        <div class="kpis">
+          <div class="kpi"><span class="k-label">방문자 수 <em>고유 세션</em></span><b id="k-sessions">–</b><small id="k-sessions-sub">&nbsp;</small></div>
+          <div class="kpi"><span class="k-label">페이지뷰</span><b id="k-views">–</b><small id="k-views-sub">&nbsp;</small></div>
+          <div class="kpi"><span class="k-label">국내 / 해외</span><b id="k-domestic">–</b><small id="k-domestic-sub">&nbsp;</small><div class="mini-bar" id="bar-domestic"></div></div>
+          <div class="kpi"><span class="k-label">모바일 / PC</span><b id="k-mobile">–</b><small id="k-mobile-sub">&nbsp;</small><div class="mini-bar" id="bar-device"></div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>일별 방문 현황</h2><div class="legend"><span><i class="dot d1"></i>방문자(세션)</span><span><i class="dot d2"></i>페이지뷰</span></div></div>
+          <div class="chart-box">
+            <div class="y-axis" aria-hidden="true"><span id="y-max">0</span><span id="y-mid">0</span><span>0</span></div>
+            <div class="chart-scroll">
+              <div class="chart" id="chart">
+                <div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+                <div class="cols" id="chart-cols"></div>
+                <div class="chart-empty" id="chart-empty" hidden>아직 집계된 방문이 없습니다.<br>홈페이지에 방문이 시작되면 여기에 일별 방문자와 페이지뷰가 쌓입니다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>인기 섹션 <span class="muted sub">원페이지 메뉴 관심도</span></h2><span class="muted">2초 이상 머문 조회 · 서브바 클릭</span></div>
+          <div id="sections"></div>
+        </div>
+
+        <div class="two">
+          <div class="card">
+            <div class="card-head"><h2>국가별 방문</h2><span class="muted" id="country-total"></span></div>
+            <div id="countries"></div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <h2>국문 / 영문</h2>
+              <div class="split" id="lang-split"></div>
+              <div class="split-legend" id="lang-legend"></div>
+            </div>
+            <div class="card">
+              <h2>페이지별 조회</h2>
+              <ul class="pages" id="pages"></ul>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -129,10 +305,12 @@ const show = id => ['v-check','v-blocked','v-login','v-admin'].forEach(v => $('#
 const cfg = window.KW_SUPABASE || {};
 const BUCKET = 'news';
 let sb, news = [], cur = null, newImage = null, removeImage = false;
+const statsState = { days: 7, data: null };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const imgUrl = p => !p ? '' : /^https?:/.test(p) ? p : '../' + p.replace(/^\//, '');
 function msg(t, err) { const m = $('#msg'); m.className = 'msg ' + (err ? 'err' : 'ok'); m.textContent = t; }
+function statsMsg(t, err) { const m = $('#stats-msg'); m.className = 'msg ' + (err ? 'err' : ''); m.style.marginTop = t ? '' : '-6px'; m.textContent = t; }
 
 // 서버(Supabase)가 본 접속 IP와 관리자 여부
 async function check() {
@@ -167,9 +345,28 @@ $('#f-login').addEventListener('submit', async e => {
   if (!c.ip_allowed) { await sb.auth.signOut(); return show('v-blocked'); }
   $('#pw').value = ''; m.textContent = ''; enter();
 });
-$('#logout').addEventListener('click', async () => { await sb.auth.signOut(); $('#logout').hidden = true; show('v-login'); });
+$('#logout').addEventListener('click', async () => { await sb.auth.signOut(); $('#logout').hidden = true; switchTab('press'); show('v-login'); });
 
-// ---------- 3. 목록 ----------
+// ---------- 3. 탭 ----------
+const TAB_TITLES = { press: 'PRESS 관리', stats: '방문 통계' };
+function switchTab(name) {
+  const on = name === 'stats' ? 'stats' : 'press';
+  $('#tab-news').classList.toggle('on', on === 'press');
+  $('#tab-stats').classList.toggle('on', on === 'stats');
+  $('#tab-news').setAttribute('aria-selected', on === 'press' ? 'true' : 'false');
+  $('#tab-stats').setAttribute('aria-selected', on === 'stats' ? 'true' : 'false');
+  $('#p-news').hidden = on !== 'press';
+  $('#p-stats').hidden = on !== 'stats';
+  $('#pageTitle').textContent = TAB_TITLES[on];
+  document.title = '(주)경원상사 ' + TAB_TITLES[on];
+  if (on === 'stats') loadStats(statsState.days);
+}
+$('#tab-news').addEventListener('click', () => switchTab('press'));
+$('#tab-stats').addEventListener('click', () => switchTab('stats'));
+document.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => loadStats(+b.dataset.days)));
+$('#stats-reload').addEventListener('click', () => loadStats(statsState.days));
+
+// ---------- 4. PRESS 뉴스 목록 ----------
 async function load() {
   const { data, error } = await sb.from('news').select('*').order('date', { ascending: false }).order('id', { ascending: false });
   if (error) throw error;
@@ -182,10 +379,11 @@ function renderList() {
 $('#list').addEventListener('click', e => { const li = e.target.closest('li'); if (li) edit(news.find(n => n.id === +li.dataset.id)); });
 async function enter() {
   show('v-admin'); $('#logout').hidden = false;
+  switchTab('press');
   try { await load(); edit(null); } catch (e) { msg('목록을 불러오지 못했습니다: ' + e.message, true); }
 }
 
-// ---------- 4. 작성 / 수정 ----------
+// ---------- 5. 작성 / 수정 ----------
 function setPreview(src) { $('#preview').innerHTML = src ? `<img src="${esc(src)}" alt="">` : '이미지 없음'; $('#rmimg').hidden = !src; }
 function edit(n) {
   cur = n; newImage = null; removeImage = false; $('#f-image').value = ''; $('#msg').textContent = '';
@@ -262,6 +460,146 @@ $('#del').addEventListener('click', async () => {
   } catch (err) { msg('삭제하지 못했습니다: ' + (err.message || err), true); }
   finally { $('#del').disabled = false; $('#del').textContent = '삭제'; }
 });
+
+// ---------- 6. 방문 통계 ----------
+const fmt = n => Number(n || 0).toLocaleString('ko-KR');
+const fmtMD = s => String(s || '').slice(5).replace(/^0/, '').replace('-0', '/').replace('-', '/');
+const COUNTRY_NAMES = { KR:'대한민국', US:'미국', JP:'일본', CN:'중국', VN:'베트남', GB:'영국', DE:'독일', FR:'프랑스', CA:'캐나다', AU:'호주', IN:'인도', ID:'인도네시아', TH:'태국', PH:'필리핀', MY:'말레이시아', SG:'싱가포르', TW:'대만', HK:'홍콩', MN:'몽골', RU:'러시아', BR:'브라질', MX:'멕시코', ES:'스페인', IT:'이탈리아', NL:'네덜란드', BE:'벨기에', CH:'스위스', AT:'오스트리아', SE:'스웨덴', NO:'노르웨이', DK:'덴마크', FI:'핀란드', PL:'폴란드', PT:'포르투갈', IE:'아일랜드', CZ:'체코', HU:'헝가리', RO:'루마니아', GR:'그리스', TR:'튀르키예', UA:'우크라이나', IL:'이스라엘', SA:'사우디아라비아', AE:'아랍에미리트', EG:'이집트', ZA:'남아프리카공화국', NG:'나이지리아', KE:'케냐', MA:'모로코', AR:'아르헨티나', CL:'칠레', CO:'콜롬비아', PE:'페루', NZ:'뉴질랜드', PK:'파키스탄', BD:'방글라데시', LK:'스리랑카', NP:'네팔', KH:'캄보디아', LA:'라오스', MM:'미얀마', BN:'브루나이', KZ:'카자흐스탄', UZ:'우즈베키스탄', QA:'카타르', KW:'쿠웨이트', OM:'오만', BH:'바레인', JO:'요르단', LB:'레바논', IQ:'이라크', IR:'이란', CY:'키프로스', HR:'크로아티아', RS:'세르비아', SK:'슬로바키아', SI:'슬로베니아', LT:'리투아니아', LV:'라트비아', EE:'에스토니아', BG:'불가리아', IS:'아이슬란드', LU:'룩셈부르크', MT:'몰타', EC:'에콰도르', VE:'베네수엘라', UY:'우루과이', PY:'파라과이', BO:'볼리비아', CR:'코스타리카', PA:'파나마', DO:'도미니카공화국', GT:'과테말라', PR:'푸에르토리코', CU:'쿠바', TN:'튀니지', DZ:'알제리', GH:'가나', ET:'에티오피아', TZ:'탄자니아', UG:'우간다', ZW:'짐바브웨', ZM:'잠비아', MO:'마카오', GU:'괌', FJ:'피지', MV:'몰디브' };
+const SECTION_NAMES = { overview:'기업개요', ceo:'CEO 인사말', vision:'비전', history:'연혁', cert:'인증 및 수상실적', 'biz-make':'제조', 'biz-sales':'영업', 'biz-qc':'품질관리', 'biz-csr':'지속가능한 경영', 'biz-buyer':'바이어 소개', rnd:'R&D', factory:'FACTORY', press:'PRESS', location:'찾아오시는 길' };
+const flagOf = code => (/^[A-Z]{2}$/.test(code) ? String.fromCodePoint(0x1F1E6 + code.charCodeAt(0) - 65, 0x1F1E6 + code.charCodeAt(1) - 65) : '🌐');
+const niceCeil = n => { if (n <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(n))); const f = n / p; const m = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(s => f <= s) || 10; return Math.ceil(m * p); };
+
+async function loadStats(days) {
+  statsState.days = days;
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('on', +b.dataset.days === days));
+  $('#stats-reload').disabled = true;
+  statsMsg('불러오는 중…', false);
+  try {
+    const { data, error } = await sb.rpc('get_visit_stats', { p_days: days });
+    if (error) throw error;
+    statsState.data = typeof data === 'string' ? JSON.parse(data) : data;
+    renderStats(statsState.data);
+    statsMsg('', false);
+    $('#stats-updated').textContent = '마지막 업데이트 ' + new Date().toLocaleTimeString('ko-KR', { hour12: false });
+  } catch (e) {
+    const t = String(e.message || e);
+    statsMsg('통계를 불러오지 못했습니다. ' + (/forbidden|permission|42501|admin|jwt|auth/i.test(t) ? '관리자 권한을 확인해 주세요.' : t), true);
+  } finally { $('#stats-reload').disabled = false; }
+}
+
+function renderStats(d) {
+  if (!d) return;
+  const days = +d.days || 7;
+  const tv = +d.total_views || 0, us = +d.unique_sessions || 0;
+  const dom = +d.domestic_views || 0, frn = +d.foreign_views || 0, unk = +d.unknown_views || 0;
+  $('#stats-range').textContent = `${String(d.start_date || '').replace(/-/g, '.')} ~ ${String(d.end_date || '').replace(/-/g, '.')} · 최근 ${days}일 · 한국시간 기준`;
+
+  // KPI
+  $('#k-sessions').textContent = fmt(us);
+  $('#k-views').textContent = fmt(tv);
+  $('#k-sessions-sub').textContent = tv ? `페이지뷰 ${fmt(tv)}건 · 1인당 ${(tv / (us || 1)).toFixed(1)}뷰` : '아직 방문 기록 없음';
+  $('#k-views-sub').textContent = tv ? `하루 평균 ${(tv / days).toFixed(1)}뷰` : '\u00a0';
+
+  const domPct = tv ? Math.round(dom / tv * 100) : 0;
+  $('#k-domestic').textContent = tv ? domPct + '%' : '–';
+  $('#k-domestic-sub').textContent = tv ? `국내 ${fmt(dom)} · 해외 ${fmt(frn)}${unk ? ' · 미확인 ' + fmt(unk) : ''}` : '아직 데이터 없음';
+  $('#bar-domestic').innerHTML = tv ? [['#1e3a8a', dom], ['#60a5fa', frn], ['#cbd5e1', unk]].filter(x => x[1] > 0).map(x => `<i style="flex:${x[1]} 0 0;background:${x[0]}"></i>`).join('') : '';
+
+  const devices = Array.isArray(d.devices) ? d.devices : [];
+  const dv = k => { const x = devices.find(v => (v.device || '') === k); return x ? (+x.views || 0) : 0; };
+  const mob = dv('mobile'), pc = dv('desktop'), dt = mob + pc;
+  const mobPct = dt ? Math.round(mob / dt * 100) : 0;
+  $('#k-mobile').textContent = dt ? mobPct + '%' : '–';
+  $('#k-mobile-sub').textContent = dt ? `모바일 ${fmt(mob)} · PC ${fmt(pc)}` : '아직 데이터 없음';
+  $('#bar-device').innerHTML = dt ? [['#1e3a8a', mob], ['#94a3b8', pc]].filter(x => x[1] > 0).map(x => `<i style="flex:${x[1]} 0 0;background:${x[0]}"></i>`).join('') : '';
+
+  // 일별 차트
+  const daily = Array.isArray(d.daily) ? d.daily : [];
+  const peak = Math.max(1, ...daily.map(x => Math.max(+x.views || 0, +x.sessions || 0)));
+  const top = niceCeil(peak);
+  $('#y-max').textContent = fmt(top);
+  $('#y-mid').textContent = fmt(Math.round(top / 2));
+  $('#chart').style.minWidth = days <= 7 ? '' : (days <= 30 ? '620px' : '860px');
+  const step = Math.max(1, Math.ceil(days / 7));
+  $('#chart-empty').hidden = tv > 0;
+  $('#chart-cols').innerHTML = daily.map((x, i) => {
+    const v = +x.views || 0, s = +x.sessions || 0;
+    const hp = v ? Math.max(2, Math.round(v / top * 100)) : 0;
+    const hs = s ? Math.max(2, Math.round(s / top * 100)) : 0;
+    const lab = (i % step === 0 || i === daily.length - 1) ? fmtMD(x.date) : '';
+    const tip = `${fmtMD(x.date)} · 방문자 ${fmt(s)} · 페이지뷰 ${fmt(v)}`;
+    return `<div class="col" tabindex="0" aria-label="${esc(tip)}"><div class="plot"><i class="bar s${s ? '' : ' z'}" style="height:${hs}%"></i><i class="bar v${v ? '' : ' z'}" style="height:${hp}%"></i></div><span class="xl">${lab}</span><span class="tip">${esc(tip)}</span></div>`;
+  }).join('');
+
+  // 인기 섹션 (원페이지 메뉴)
+  const secs = Array.isArray(d.sections) ? d.sections.slice() : [];
+  if (!secs.length) {
+    $('#sections').innerHTML = '<p class="muted empty-line">아직 섹션 체류 기록이 없습니다. 방문자가 메뉴 구역에 2초 이상 머물거나 서브바 메뉴를 누르면 여기에 인기 순위가 쌓입니다.</p>';
+  } else {
+    const smax = Math.max(1, ...secs.map(s => Math.max(+s.views || 0, +s.clicks || 0)));
+    $('#sections').innerHTML =
+      '<div class="srow head"><span>#</span><span>섹션</span><span>조회 비중</span><span>조회 · 클릭</span></div>' +
+      secs.map((s, i) => {
+        const id = String(s.section || '').toLowerCase();
+        const v = +s.views || 0, c = +s.clicks || 0;
+        const w = v ? Math.max(3, Math.round(v / smax * 100)) : 0;
+        return `<div class="srow"><span class="rank">${i + 1}</span><span class="sname">${esc(SECTION_NAMES[id] || id)}<small>#${esc(id)}</small></span><span class="sbar"><i style="width:${w}%"></i></span><span class="snum"><b>${fmt(v)}</b>회 · <b>${fmt(c)}</b>클릭</span></div>`;
+      }).join('');
+  }
+
+  // 국가별 방문
+  const countries = Array.isArray(d.countries) ? d.countries : [];
+  $('#country-total').textContent = tv ? `총 ${fmt(tv)}회` : '';
+  if (!countries.length) {
+    $('#countries').innerHTML = '<p class="muted empty-line">아직 방문 기록이 없습니다.</p>';
+  } else {
+    const cmax = Math.max(1, ...countries.map(c => +c.views || 0));
+    const cAll = countries.reduce((a, c) => a + (+c.views || 0), 0) || 1;
+    $('#countries').innerHTML =
+      '<div class="crow head"><span></span><span></span><span>국가</span><span>비중</span><span class="cnum" style="text-align:right">페이지뷰</span></div>' +
+      countries.map((c, i) => {
+        const code = String(c.country || 'UNKNOWN').toUpperCase();
+        const nm = code === 'UNKNOWN' ? '알 수 없음' : (COUNTRY_NAMES[code] || code);
+        const v = +c.views || 0, s = +c.sessions || 0;
+        const w = Math.max(3, Math.round(v / cmax * 100));
+        const share = Math.round(v / cAll * 100);
+        return `<div class="crow"><span class="rank">${i + 1}</span><span class="flag" aria-hidden="true">${flagOf(code)}</span><span class="cname">${esc(nm)}<i>${esc(code === 'UNKNOWN' ? '미확인' : code)}</i></span><span class="cbar"><i style="width:${w}%"></i></span><span class="cnum"><b>${fmt(v)}</b><small>${share}% · 세션 ${fmt(s)}</small></span></div>`;
+      }).join('');
+  }
+
+  // 국문 / 영문
+  const langs = Array.isArray(d.langs) ? d.langs : [];
+  const lv = k => { const x = langs.find(l => (l.lang || '') === k); return x ? (+x.views || 0) : 0; };
+  const koV = lv('ko'), enV = lv('en');
+  const otherV = langs.filter(l => l.lang !== 'ko' && l.lang !== 'en').reduce((a, l) => a + (+l.views || 0), 0);
+  const ltot = koV + enV + otherV;
+  if (!ltot) {
+    $('#lang-split').innerHTML = '';
+    $('#lang-legend').innerHTML = '<p class="muted empty-line">아직 데이터가 없습니다.</p>';
+  } else {
+    const pct = n => Math.round(n / ltot * 100);
+    $('#lang-split').innerHTML = [['ko', koV], ['en', enV], ['other', otherV]].filter(x => x[1] > 0).map(([k, n]) => `<i class="${k}" style="flex:${n} 0 0"></i>`).join('');
+    $('#lang-legend').innerHTML = [['ko', '국문 홈', '/', koV], ['en', '영문 홈', '/en.html', enV]].concat(otherV ? [['other', '기타', '', otherV]] : [])
+      .map(([k, nm, p, n]) => `<div class="sl"><i class="sq ${k}"></i><span class="t">${nm}${p ? ` <small>${p}</small>` : ''}</span><b>${fmt(n)}회</b><small>${pct(n)}%</small></div>`).join('');
+  }
+
+  // 페이지별 조회
+  const pages = Array.isArray(d.pages) ? d.pages : [];
+  if (!pages.length) {
+    $('#pages').innerHTML = '<li class="muted">아직 데이터가 없습니다.</li>';
+  } else {
+    const pmax = Math.max(1, ...pages.map(p => +p.views || 0));
+    $('#pages').innerHTML = pages.map(p => {
+      const pth = String(p.path || '/');
+      const nm = pth === '/' ? '국문 홈' : pth === '/en.html' ? '영문 홈' : pth;
+      const v = +p.views || 0;
+      return `<li><span class="pname">${esc(nm)}<small>${esc(pth)}</small></span><span class="pbar"><i style="width:${Math.max(3, Math.round(v / pmax * 100))}%"></i></span><b>${fmt(v)}</b></li>`;
+    }).join('');
+  }
+}
+
+// 검증용(화면 미리보기) 훅 — 데이터를 그려 주기만 함
+window.KWAdminStats = { render: renderStats };
 
 start();
 })();
