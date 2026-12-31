@@ -48,8 +48,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans+KR:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <!-- 스타일: 섹션·기능별 파일 (순서 유지 필요) -->
-<link rel="stylesheet" href="css/01-base.css?v=20261201">
-<link rel="stylesheet" href="css/02-header.css?v=20261201">
+<link rel="stylesheet" href="css/01-base.css?v=20261231">
+<link rel="stylesheet" href="css/02-header.css?v=20261231">
 <link rel="stylesheet" href="css/03-hero.css?v=20261201">
 <link rel="stylesheet" href="css/04-marquee.css?v=20261201">
 <link rel="stylesheet" href="css/05-overview.css?v=20261201">
@@ -59,9 +59,9 @@
 <link rel="stylesheet" href="css/09-cert.css?v=20261201">
 <link rel="stylesheet" href="css/10-factory.css?v=20261211">
 <link rel="stylesheet" href="css/11-more-menu.css?v=20261201">
-<link rel="stylesheet" href="css/12-location-footer.css?v=20261201">
+<link rel="stylesheet" href="css/12-location-footer.css?v=20261231">
 <link rel="stylesheet" href="css/13-safe-area.css?v=20261201">
-<link rel="stylesheet" href="css/14-business-rnd-press.css?v=20261201">
+<link rel="stylesheet" href="css/14-business-rnd-press.css?v=20261231">
 <link rel="stylesheet" href="css/15-business-manufacture.css?v=20261201">
 <link rel="stylesheet" href="css/16-business-sustainability.css?v=20261201">
 <link rel="stylesheet" href="css/17-cert-cards.css?v=20261201">
@@ -116,12 +116,20 @@
 </div></div>
 
 <div id="company"></div>
-<nav class="subnav" aria-label="COMPANY 하위 메뉴"><div class="wrap"><ul class="wrap-inner" id="subnav">
+<nav class="subnav" aria-label="전체 섹션 바로가기"><div class="wrap"><ul class="wrap-inner" id="subnav">
   <li><a href="#overview">기업개요</a></li>
   <li><a href="#ceo">CEO 인사말</a></li>
   <li><a href="#vision">비전</a></li>
   <li><a href="#history">연혁</a></li>
   <li><a href="#cert">인증 및 수상실적</a></li>
+  <li><a href="#biz-make">제조</a></li>
+  <li><a href="#biz-sales">영업</a></li>
+  <li><a href="#biz-qc">품질관리</a></li>
+  <li><a href="#biz-csr">지속가능한 경영</a></li>
+  <li><a href="#biz-buyer">바이어 소개</a></li>
+  <li><a href="#rnd">R&amp;D</a></li>
+  <li><a href="#factory">FACTORY</a></li>
+  <li><a href="#press">PRESS</a></li>
   <li><a href="#location">찾아오시는 길</a></li>
 </ul></div></nav>
 
@@ -250,9 +258,6 @@
   <div class="wrap"><div class="wrap-inner">
     <p class="eyebrow">Business</p>
     <h2 id="bz-t">BUSINESS</h2>
-    <nav class="chips" aria-label="BUSINESS 하위 메뉴">
-      <a href="#biz-make">제조</a><a href="#biz-sales">영업</a><a href="#biz-qc">품질관리</a><a href="#biz-csr">지속가능한 경영</a><a href="#biz-buyer">바이어 소개</a>
-    </nav>
 
     <article class="blk" id="biz-make">
       <header class="blk-h"><span class="no">01</span><h3>제조</h3><span class="en">Manufacture</span></header>
@@ -401,7 +406,7 @@
         <div class="bcard"><span class="k">Facility</span><b>자체 샘플실 보유</b><p>바이어의 요구에 맞는 샘플을 바로 편직할 수 있어 신규 디자인 개발이 빠릅니다. 양말에 대한 이해도와 기술력이 높은 개발 전담 인력이 ‘더 나은 양말 연구소’와 협업해 새로운 소재·패턴·조직을 개발합니다.</p></div>
       </div>
       <div class="patent">
-        <figure class="tilt"><img src="images/cert-patent.jpg" alt="한지양말 및 그 제조 방법 특허증" loading="lazy"></figure>
+        <figure class="tilt"><img src="images/cert-patent.jpg" width="316" height="445" alt="한지양말 및 그 제조 방법 특허증" loading="lazy"></figure>
         <div>
           <span class="pn">특허번호 제 10-1752712호</span>
           <h4>한지양말 및 그 제조 방법</h4>
@@ -409,7 +414,7 @@
         </div>
       </div>
       <div class="patent">
-        <figure class="tilt"><img src="images/cert-patent-photocatalyst.jpg" alt="액상 광촉매를 담지한 수산화 칼슘을 이용한 친환경 섬유 원사 제조용 조성물 특허증" loading="lazy"></figure>
+        <figure class="tilt"><img src="images/cert-patent-photocatalyst.jpg" width="616" height="865" alt="액상 광촉매를 담지한 수산화 칼슘을 이용한 친환경 섬유 원사 제조용 조성물 특허증" loading="lazy"></figure>
         <div>
           <span class="pn">특허번호 제 10-2685353호</span>
           <h4>액상 광촉매를 담지한 수산화 칼슘을 이용한 친환경 섬유 원사 제조용 조성물</h4>
@@ -417,7 +422,7 @@
         </div>
       </div>
       <div class="patent">
-        <figure class="tilt"><img src="images/cert-patent-recycled-polyester.jpg" alt="인체 무독성의 난연성 리사이클 폴리에스터 원사의 제조 방법 특허증" loading="lazy"></figure>
+        <figure class="tilt"><img src="images/cert-patent-recycled-polyester.jpg" width="718" height="801" alt="인체 무독성의 난연성 리사이클 폴리에스터 원사의 제조 방법 특허증" loading="lazy"></figure>
         <div>
           <span class="pn">특허번호 제 10-2959017호</span>
           <h4>인체 무독성의 난연성 리사이클 폴리에스터 원사의 제조 방법</h4>
@@ -619,7 +624,7 @@
 <script src="js/site/cursor.js?v=20261201"></script>
 <script src="js/site/cert-tilt.js?v=20261201"></script>
 <script src="js/site/canvas.js?v=20261201"></script>
-<script src="js/site/scroll.js?v=20261201"></script>
+<script src="js/site/scroll.js?v=20261231"></script>
 <script src="js/site/animations.js?v=20261211"></script>
 </body>
 </html>
