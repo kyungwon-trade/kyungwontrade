@@ -21,11 +21,9 @@ header.site.scrolled{border-color:var(--line)}
   .burger{display:grid;place-items:center}
 }
 .subnav{position:sticky;top:calc(68px + env(safe-area-inset-top,0px));z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
-.subnav ul{display:flex;gap:4px;list-style:none;margin:0;padding:10px 0;overflow-x:auto;scrollbar-width:none}
+.subnav ul{display:flex;gap:4px;list-style:none;margin:0;padding:10px 0;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .subnav ul::-webkit-scrollbar{display:none}
+.subnav li{flex:0 0 auto}
 .subnav a{display:block;white-space:nowrap;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink-soft);transition:background .25s,color .25s}
 .subnav a:hover{color:var(--ink)}
 .subnav a.on{background:var(--indigo);color:#fff;font-weight:700}
-.subnav{transition:transform .4s cubic-bezier(.7,0,.2,1)}
-.subnav.away{transform:translateY(-120%);pointer-events:none;opacity:0}
-.subnav{transition:transform .4s cubic-bezier(.7,0,.2,1),opacity .3s}

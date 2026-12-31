@@ -25,5 +25,5 @@ h2{font-size:clamp(34px,6vw,84px);line-height:1.04;font-weight:800;margin-top:16
 h3{font-size:clamp(20px,2vw,26px);font-weight:600;line-height:1.25}
 p{margin:0;max-width:62ch}
 .lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-soft);max-width:none}
-section{position:relative;scroll-margin-top:120px}
+section{position:relative;scroll-margin-top:var(--kw-anchor,138px)}
 .wait{display:inline-block;font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);border:1px dashed var(--line);border-radius:8px;padding:6px 12px}
