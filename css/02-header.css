@@ -27,3 +27,7 @@ header.site.scrolled{border-color:var(--line)}
 .subnav a{display:block;white-space:nowrap;padding:6px 14px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink-soft);transition:background .25s,color .25s}
 .subnav a:hover{color:var(--ink)}
 .subnav a.on{background:var(--indigo);color:#fff;font-weight:700}
+/* 서브바 대분류 라벨·구분선: COMPANY·BUSINESS는 작은 회색 대문자 라벨, R&D·FACTORY·PRESS·찾아오시는 길은 구분선만 */
+.subnav .sn-group{display:flex;align-items:center;font-family:var(--f-mono);font-size:10px;font-weight:500;letter-spacing:.14em;line-height:1;color:#94a3b8;padding:0 2px;pointer-events:none;cursor:default;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.subnav .sn-sep{display:flex;align-items:center;position:relative;margin-left:6px;padding-left:10px}
+.subnav .sn-sep::before{content:"";position:absolute;left:0;top:50%;width:1px;height:13px;background:#cbd2dd;transform:translateY(-50%)}
