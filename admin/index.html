@@ -67,7 +67,7 @@ input:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
 .stats>*{min-width:0}
 .stats-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .stats-tools{gap:12px}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
+.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}
 .seg-btn{appearance:none;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--soft);padding:8px 16px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:baseline;gap:5px}
 .seg-btn small{font-size:11px;font-weight:400;opacity:.8}
 .seg-btn:hover{color:var(--ink)}
@@ -108,6 +108,10 @@ input:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
 .col:first-child .tip{left:0;transform:none}
 .col:last-child .tip{left:auto;right:0;transform:none}
 .col:hover .bar,.col:focus-visible .bar{filter:brightness(1.12)}
+.chart.monthly .cols{gap:4px;padding:0 8px}
+.chart.monthly .col .bar{width:min(22px,44%);border-radius:5px 5px 0 0}
+.chart.monthly .col .xl{font-size:11px;font-weight:500}
+.stats-note{margin:0;font-size:12px;line-height:1.6;padding-left:10px;border-left:2px solid var(--line)}
 .chart-empty{position:absolute;inset:0 0 22px 0;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--soft);font-size:13.5px;line-height:1.7;pointer-events:none}
 #sections .srow{display:grid;grid-template-columns:22px minmax(96px,140px) 1fr auto;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line)}
 #sections .srow.head{border-top:0;padding-top:0;font-size:11.5px;color:var(--soft);font-weight:600}
@@ -152,6 +156,12 @@ input:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
 .empty-line{margin:6px 0 2px}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 @media (max-width:560px){
+  .seg-btn{padding:7px 11px;font-size:13px;gap:4px}
+  .seg-btn small{font-size:10px}
+  .chart.monthly .cols{gap:0;padding:0}
+  .chart.monthly .col .plot{gap:1px}
+  .chart.monthly .col .bar{width:min(12px,46%)}
+  .chart.monthly .col .xl{font-size:9.5px;letter-spacing:-.02em}
   .kpi b{font-size:25px}.kpi{padding:14px}
   .crow{grid-template-columns:18px 20px minmax(84px,1fr) minmax(36px,.7fr) 78px;gap:6px}
   #sections .srow{grid-template-columns:18px minmax(82px,110px) 1fr auto;gap:8px}
@@ -239,6 +249,7 @@ input:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
             <button type="button" class="seg-btn on" data-days="7">7일<small>1주일</small></button>
             <button type="button" class="seg-btn" data-days="30">30일<small>1개월</small></button>
             <button type="button" class="seg-btn" data-days="90">90일<small>3개월</small></button>
+            <button type="button" class="seg-btn" data-mode="monthly">월별<small>12개월</small></button>
           </div>
           <div class="row stats-tools">
             <span class="muted mono" id="stats-updated"></span>
@@ -256,7 +267,7 @@ input:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
         </div>
 
         <div class="card">
-          <div class="card-head"><h2>일별 방문 현황</h2><div class="legend"><span><i class="dot d1"></i>방문자(세션)</span><span><i class="dot d2"></i>페이지뷰</span></div></div>
+          <div class="card-head"><h2 id="chart-title">일별 방문 현황</h2><div class="legend"><span><i class="dot d1"></i>방문자(세션)</span><span><i class="dot d2"></i>페이지뷰</span></div></div>
           <div class="chart-box">
             <div class="y-axis" aria-hidden="true"><span id="y-max">0</span><span id="y-mid">0</span><span>0</span></div>
             <div class="chart-scroll">
@@ -291,6 +302,8 @@ input:focus,textarea:focus{outline:2px solid var(--indigo);outline-offset:1px}
             </div>
           </div>
         </div>
+
+        <p class="stats-note muted" id="stats-note" hidden></p>
       </div>
     </div>
   </section>
@@ -305,7 +318,7 @@ const show = id => ['v-check','v-blocked','v-login','v-admin'].forEach(v => $('#
 const cfg = window.KW_SUPABASE || {};
 const BUCKET = 'news';
 let sb, news = [], cur = null, newImage = null, removeImage = false;
-const statsState = { days: 7, data: null };
+const statsState = { mode: 'days', days: 7, data: null };
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const imgUrl = p => !p ? '' : /^https?:/.test(p) ? p : '../' + p.replace(/^\//, '');
@@ -359,12 +372,12 @@ function switchTab(name) {
   $('#p-stats').hidden = on !== 'stats';
   $('#pageTitle').textContent = TAB_TITLES[on];
   document.title = '(주)경원상사 ' + TAB_TITLES[on];
-  if (on === 'stats') loadStats(statsState.days);
+  if (on === 'stats') (statsState.mode === 'monthly' ? loadMonthly() : loadStats(statsState.days));
 }
 $('#tab-news').addEventListener('click', () => switchTab('press'));
 $('#tab-stats').addEventListener('click', () => switchTab('stats'));
-document.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => loadStats(+b.dataset.days)));
-$('#stats-reload').addEventListener('click', () => loadStats(statsState.days));
+document.querySelectorAll('.seg-btn').forEach(b => b.addEventListener('click', () => b.dataset.mode === 'monthly' ? loadMonthly() : loadStats(+b.dataset.days)));
+$('#stats-reload').addEventListener('click', () => statsState.mode === 'monthly' ? loadMonthly() : loadStats(statsState.days));
 
 // ---------- 4. PRESS 뉴스 목록 ----------
 async function load() {
@@ -469,9 +482,14 @@ const SECTION_NAMES = { overview:'기업개요', ceo:'CEO 인사말', vision:'�
 const flagOf = code => (/^[A-Z]{2}$/.test(code) ? String.fromCodePoint(0x1F1E6 + code.charCodeAt(0) - 65, 0x1F1E6 + code.charCodeAt(1) - 65) : '🌐');
 const niceCeil = n => { if (n <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(n))); const f = n / p; const m = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].find(s => f <= s) || 10; return Math.ceil(m * p); };
 
+function markSeg() {
+  document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('on', statsState.mode === 'monthly' ? b.dataset.mode === 'monthly' : (b.dataset.mode !== 'monthly' && +b.dataset.days === statsState.days)));
+}
+
 async function loadStats(days) {
+  statsState.mode = 'days';
   statsState.days = days;
-  document.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('on', +b.dataset.days === days));
+  markSeg();
   $('#stats-reload').disabled = true;
   statsMsg('불러오는 중…', false);
   try {
@@ -487,18 +505,44 @@ async function loadStats(days) {
   } finally { $('#stats-reload').disabled = false; }
 }
 
+// 월별(최근 12개월): get_visit_stats_monthly(12) — 달력月 단위로 서버에서 정확히 합산
+async function loadMonthly() {
+  statsState.mode = 'monthly';
+  markSeg();
+  $('#stats-reload').disabled = true;
+  statsMsg('불러오는 중…', false);
+  try {
+    const { data, error } = await sb.rpc('get_visit_stats_monthly', { p_months: 12 });
+    if (error) throw error;
+    statsState.data = typeof data === 'string' ? JSON.parse(data) : data;
+    renderStats(statsState.data);
+    statsMsg('', false);
+    $('#stats-updated').textContent = '마지막 업데이트 ' + new Date().toLocaleTimeString('ko-KR', { hour12: false });
+  } catch (e) {
+    const t = String(e.message || e);
+    statsMsg('통계를 불러오지 못했습니다. ' + (/forbidden|permission|42501|admin|jwt|auth/i.test(t) ? '관리자 권한을 확인해 주세요.' : t), true);
+  } finally { $('#stats-reload').disabled = false; }
+}
+
 function renderStats(d) {
   if (!d) return;
+  const monthly = d.mode === 'monthly';
+  if (monthly) statsState.mode = 'monthly';
+  else { statsState.mode = 'days'; if (+d.days) statsState.days = +d.days; }
+  markSeg();
   const days = +d.days || 7;
+  const months = +d.months || 12;
   const tv = +d.total_views || 0, us = +d.unique_sessions || 0;
   const dom = +d.domestic_views || 0, frn = +d.foreign_views || 0, unk = +d.unknown_views || 0;
-  $('#stats-range').textContent = `${String(d.start_date || '').replace(/-/g, '.')} ~ ${String(d.end_date || '').replace(/-/g, '.')} · 최근 ${days}일 · 한국시간 기준`;
+  $('#stats-range').textContent = monthly
+    ? `${String(d.start_date || '').replace(/-/g, '.')} ~ ${String(d.end_date || '').replace(/-/g, '.')} · 최근 ${months}개월 월별 · 한국시간 기준`
+    : `${String(d.start_date || '').replace(/-/g, '.')} ~ ${String(d.end_date || '').replace(/-/g, '.')} · 최근 ${days}일 · 한국시간 기준`;
 
   // KPI
   $('#k-sessions').textContent = fmt(us);
   $('#k-views').textContent = fmt(tv);
   $('#k-sessions-sub').textContent = tv ? `페이지뷰 ${fmt(tv)}건 · 1인당 ${(tv / (us || 1)).toFixed(1)}뷰` : '아직 방문 기록 없음';
-  $('#k-views-sub').textContent = tv ? `하루 평균 ${(tv / days).toFixed(1)}뷰` : '\u00a0';
+  $('#k-views-sub').textContent = tv ? (monthly ? `월 평균 ${(tv / months).toFixed(1)}뷰` : `하루 평균 ${(tv / days).toFixed(1)}뷰`) : '\u00a0';
 
   const domPct = tv ? Math.round(dom / tv * 100) : 0;
   $('#k-domestic').textContent = tv ? domPct + '%' : '–';
@@ -513,13 +557,44 @@ function renderStats(d) {
   $('#k-mobile-sub').textContent = dt ? `모바일 ${fmt(mob)} · PC ${fmt(pc)}` : '아직 데이터 없음';
   $('#bar-device').innerHTML = dt ? [['#1e3a8a', mob], ['#94a3b8', pc]].filter(x => x[1] > 0).map(x => `<i style="flex:${x[1]} 0 0;background:${x[0]}"></i>`).join('') : '';
 
-  // 일별 차트
+  // 차트 (일별 / 월별)
+  const chartEl = $('#chart');
+  chartEl.classList.toggle('monthly', monthly);
+  $('#chart-title').textContent = monthly ? '월별 방문 현황' : '일별 방문 현황';
+  $('#chart-empty').innerHTML = monthly
+    ? '아직 집계된 방문이 없습니다.<br>홈페이지에 방문이 시작되면 여기에 월별 방문자와 페이지뷰가 쌓입니다.'
+    : '아직 집계된 방문이 없습니다.<br>홈페이지에 방문이 시작되면 여기에 일별 방문자와 페이지뷰가 쌓입니다.';
+  const note = $('#stats-note');
+  note.hidden = !monthly;
+  if (monthly) {
+    const firstDate = /^\d{4}-\d{2}-\d{2}$/.test(String(d.first_date || '')) ? d.first_date : '2026-12-31';
+    note.textContent = `월별 막대는 해당 월의 합계이며, 데이터는 ${firstDate}부터 누적됩니다.`;
+  }
+  if (monthly) {
+    // 최근 12개월 월별 막대 (빈 달은 0)
+    const rows = Array.isArray(d.monthly) ? d.monthly : [];
+    const mpeak = Math.max(1, ...rows.map(x => Math.max(+x.views || 0, +x.sessions || 0)));
+    const mtop = niceCeil(mpeak);
+    $('#y-max').textContent = fmt(mtop);
+    $('#y-mid').textContent = fmt(Math.round(mtop / 2));
+    chartEl.style.minWidth = '';
+    $('#chart-empty').hidden = tv > 0;
+    $('#chart-cols').innerHTML = rows.map(x => {
+      const v = +x.views || 0, s = +x.sessions || 0;
+      const hp = v ? Math.max(2, Math.round(v / mtop * 100)) : 0;
+      const hs = s ? Math.max(2, Math.round(s / mtop * 100)) : 0;
+      const ym = String(x.month || '');
+      const yy = ym.slice(0, 4), mm = parseInt(ym.slice(5, 7), 10) || 0;
+      const tip = `${yy}년 ${mm}월 · 방문자 ${fmt(s)} / 페이지뷰 ${fmt(v)}`;
+      return `<div class="col" tabindex="0" aria-label="${esc(tip)}"><div class="plot"><i class="bar s${s ? '' : ' z'}" style="height:${hs}%"></i><i class="bar v${v ? '' : ' z'}" style="height:${hp}%"></i></div><span class="xl">${mm}월</span><span class="tip">${esc(tip)}</span></div>`;
+    }).join('');
+  } else {
   const daily = Array.isArray(d.daily) ? d.daily : [];
   const peak = Math.max(1, ...daily.map(x => Math.max(+x.views || 0, +x.sessions || 0)));
   const top = niceCeil(peak);
   $('#y-max').textContent = fmt(top);
   $('#y-mid').textContent = fmt(Math.round(top / 2));
-  $('#chart').style.minWidth = days <= 7 ? '' : (days <= 30 ? '620px' : '860px');
+  chartEl.style.minWidth = days <= 7 ? '' : (days <= 30 ? '620px' : '860px');
   const step = Math.max(1, Math.ceil(days / 7));
   $('#chart-empty').hidden = tv > 0;
   $('#chart-cols').innerHTML = daily.map((x, i) => {
@@ -530,6 +605,7 @@ function renderStats(d) {
     const tip = `${fmtMD(x.date)} · 방문자 ${fmt(s)} · 페이지뷰 ${fmt(v)}`;
     return `<div class="col" tabindex="0" aria-label="${esc(tip)}"><div class="plot"><i class="bar s${s ? '' : ' z'}" style="height:${hs}%"></i><i class="bar v${v ? '' : ' z'}" style="height:${hp}%"></i></div><span class="xl">${lab}</span><span class="tip">${esc(tip)}</span></div>`;
   }).join('');
+  }
 
   // 인기 섹션 (원페이지 메뉴)
   const secs = Array.isArray(d.sections) ? d.sections.slice() : [];
@@ -599,7 +675,7 @@ function renderStats(d) {
 }
 
 // 검증용(화면 미리보기) 훅 — 데이터를 그려 주기만 함
-window.KWAdminStats = { render: renderStats };
+window.KWAdminStats = { render: renderStats, markSeg };
 
 start();
 })();
